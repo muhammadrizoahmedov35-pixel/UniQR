@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#262519"><meta name="description" content="UniQR — jonli manzarali QR-kod studiyasi.">
+<title>UniQR — Tornado Edition</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/qrcode.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+<script defer src="vendor/qrcode-generator.js"></script><script defer src="qr-engine.js"></script><script defer src="tornado.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="landscape" id="landscape" data-scene="desert" aria-hidden="true"></div>
+<div class="atmosphere" aria-hidden="true"></div>
+<canvas id="wind" aria-hidden="true"></canvas>
+<header>
+ <a class="brand" href="./" aria-label="UniQR"><span class="brand-mark">✦</span> UniQR</a>
+ <div class="scene-picker glass" role="group" aria-label="Manzara">
+  <button type="button" data-scene="desert" aria-pressed="true" data-i="desert">Cho‘l</button>
+  <button type="button" data-scene="city" aria-pressed="false" data-i="city">Shahar</button>
+  <button type="button" data-scene="sea" aria-pressed="false" data-i="sea">Dengiz</button>
+ </div>
+ <div class="top-actions"><button class="glass icon" id="sound" title="Shamol ovozi" aria-label="Shamol ovozi" aria-pressed="false">◖))</button><button class="glass icon" id="night" title="Tun / kun" aria-label="Tun / kun" aria-pressed="false">☾</button><select class="glass language" id="lang" aria-label="Til"><option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option><option value="tr">TR</option></select></div>
+</header>
+<main>
+ <div class="result" id="result" hidden>
+  <div class="qr-float" id="qr-float"><img id="qr-preview" alt="QR-kod" width="320" height="320"></div>
+  <div class="result-action glass"><button id="png" type="button" class="primary" data-i="png">PNG yuklab olish ↓</button><button id="more" type="button" data-i="formats">Formatlar</button><button id="replay" type="button" aria-label="Takrorlash" title="Takrorlash">↻</button></div>
+ </div>
+ <div class="progress glass" id="progress" hidden><span id="seconds">30 s</span><div class="track"><span id="bar"></span></div><button id="skip" data-i="skip">O‘tkazish</button></div>
+</main>
+<div class="bottom">
+ <p class="message glass" id="message" role="status" aria-live="polite" hidden></p>
+ <form id="form" class="composer glass" novalidate>
+  <button type="button" id="settings" class="icon" aria-label="Sozlamalar" title="Sozlamalar">⚙</button>
+  <div class="input-area"><label for="content" class="sr-only" data-i="link">Havola</label><textarea id="content" rows="1" placeholder="https://..." autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1500"></textarea></div>
+  <button type="submit" class="primary create" id="create">Enter ↵</button>
+ </form>
+ <footer><span>© 2026 UniQR</span><a href="https://komilovam-unicv.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Platforma muallifi: KomilovaM">KomilovaM ✦</a></footer>
+</div>
+<dialog id="studio"><div class="dialog-head"><h2 data-i="settings">QR sozlamalari</h2><button id="close-studio" class="icon" aria-label="Yopish">×</button></div>
+ <div class="studio-body">
+ <label class="field"><span data-i="type">Ma’lumot turi</span><select id="type">
+ <option value="url" data-i="url">Havola</option><option value="text" data-i="text">Matn</option><option value="email" data-i="email">Elektron pochta</option><option value="phone" data-i="phone">Telefon raqami</option><option value="sms">SMS</option><option value="wifi">Wi-Fi</option><option value="vcard" data-i="vcard">Tashrifnoma</option><option value="geo" data-i="geo">Joylashuv</option><option value="event" data-i="event">Tadbir</option><option value="social" data-i="social">Ijtimoiy tarmoq</option><option value="mecard">MeCard</option></select></label>
+ <div id="extra"></div>
+ <h3 data-i="design">Dizayn</h3>
+ <div class="fields two"><label class="field"><span data-i="foreground">QR rangi</span><input type="color" id="fg" value="#21190d"></label><label class="field"><span data-i="background">Fon rangi</span><input type="color" id="bg" value="#fff7d9"></label></div>
+ <label class="check"><input type="checkbox" id="gradient"><span data-i="gradient">Gradient rang</span></label><label class="field" id="grad-field" hidden><span data-i="second">Ikkinchi rang</span><input type="color" id="fg2" value="#73500e"></label>
+ <label class="check"><input type="checkbox" id="custom-eye"><span data-i="eyeColor">Burchaklar uchun alohida rang</span></label><div class="fields two" id="eye-colors" hidden><label class="field"><span data-i="eyeFrame">Tashqi ramka</span><input type="color" id="eye-fg" value="#21190d"></label><label class="field"><span data-i="eyeDot">Ichki shakl</span><input type="color" id="eye-dot-fg" value="#21190d"></label></div>
+ <div class="fields two"><label class="field"><span data-i="bodyShape">Modul shakli</span><select id="shape"><option value="square" data-i="square">Kvadrat</option><option value="round" data-i="round">Yumaloq</option><option value="dot" data-i="dot">Doira</option></select></label><label class="field"><span data-i="eyeFrame">Tashqi ramka</span><select id="eye"><option value="square" data-i="square">Kvadrat</option><option value="round" data-i="round">Yumaloq</option></select></label><label class="field"><span data-i="eyeDot">Ichki shakl</span><select id="eye-dot"><option value="square" data-i="square">Kvadrat</option><option value="round" data-i="round">Yumaloq</option><option value="dot" data-i="dot">Doira</option></select></label><label class="field"><span data-i="size">PNG o‘lchami</span><select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="3072">3072 px</option></select></label></div>
+ <div class="presets"><button data-preset="classic" data-i="classic">Klassik</button><button data-preset="gold" data-i="gold">Oltin</button><button data-preset="sea" data-i="ocean">Moviy</button><button data-preset="forest" data-i="forest">Zumrad</button></div>
+ <h3 data-i="logo">Logotip</h3><label class="upload"><span id="logo-label" data-i="upload">Rasm tanlash (2 MB gacha)</span><input type="file" id="logo" accept="image/png,image/jpeg,image/webp"></label><button id="remove-logo" hidden data-i="remove">Rasmni olib tashlash</button>
+ <p id="studio-error" role="alert" hidden></p><p class="note" data-i="scanNote">Yuklab olishdan oldin QR-kodni kamera bilan tekshiring.</p>
+ </div>
+ <div class="dialog-foot"><button id="reset" data-i="reset">Tiklash</button><button class="primary" id="apply" data-i="apply">Saqlash</button></div>
+</dialog>
+<dialog id="export-dialog"><div class="dialog-head"><h2 data-i="formats">Formatlar</h2><button class="icon" id="close-export" aria-label="Yopish">×</button></div><div class="export-grid"><button data-export="png">PNG</button><button data-export="svg">SVG</button><button data-export="pdf">PDF</button><button data-export="eps">EPS</button></div><p class="note" data-i="formatNote">SVG — vektor, PDF — yuqori sifatli rasm, EPS — faqat bir rangli, logotipsiz dizayn.</p></dialog>
+<div id="qr-engine" hidden></div>
+</body></html>
